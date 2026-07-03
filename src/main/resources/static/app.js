@@ -149,8 +149,8 @@ async function handleLogin(e) {
     const btn = document.getElementById('btn-login'); btn.disabled = true; btn.textContent = 'Signing in...';
     try {
         const res = await fetch(API.AUTH + '/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p }) });
-        if (res.ok) { const d = await res.json(); saveAuth(d.token, d.username, d.role); showToast(`Welcome, ${d.username}!`, 'success'); showMainApp(d.username, d.role); }
-        else showToast(await res.text() || 'Invalid credentials.', 'error');
+        if (res.ok) { let d = await res.json(); if (d.data) d = d.data; saveAuth(d.token, d.username, d.role); showToast(`Welcome, ${d.username}!`, 'success'); showMainApp(d.username, d.role); }
+        else { let err = await res.text(); try { const pErr = JSON.parse(err); if (pErr.message) err = pErr.message; } catch(e){} showToast(err || 'Invalid credentials.', 'error'); }
     } catch { showToast('Connection failed.', 'error'); }
     finally { btn.disabled = false; btn.textContent = 'Sign In'; }
 }
@@ -163,7 +163,8 @@ async function handleRegister(e) {
     const btn = document.getElementById('btn-register'); btn.disabled = true; btn.textContent = 'Creating...';
     try {
         const res = await fetch(API.AUTH + '/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p, role: r }) });
-        const msg = await res.text();
+        let msg = await res.text();
+        try { const pMsg = JSON.parse(msg); if (pMsg.message && pMsg.message !== 'Success') msg = pMsg.message; else if (pMsg.data && typeof pMsg.data === 'string') msg = pMsg.data; } catch(e){}
         if (res.ok || res.status === 201) { showToast(msg || 'Registered! Please login.', 'success'); document.getElementById('register-section').classList.add('hidden'); document.getElementById('login-section').classList.remove('hidden'); document.getElementById('register-form').reset(); }
         else showToast(msg || 'Registration failed.', 'error');
     } catch { showToast('Connection failed.', 'error'); }
@@ -182,7 +183,8 @@ async function handleImageUpload(e) {
             body: formData
         });
         if (res.ok) {
-            const url = await res.text();
+            let url = await res.text();
+            try { const pUrl = JSON.parse(url); if (pUrl.data) url = pUrl.data; } catch(e){}
             document.getElementById('input-image').value = url;
             const prev = document.getElementById('image-preview');
             prev.src = url;
