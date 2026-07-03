@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliotech | Library Management System</title>
+    <meta name="description" content="Bibliotech - A modern library management system with role-based access control">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══ AUTH PAGE ═══ -->
+    <div id="auth-page" class="auth-page">
+        <div class="auth-container">
+            <div class="auth-brand">
+                <div class="logo-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/><path d="M6 14h10"/></svg></div>
+                <h1>Bibliotech</h1>
+                <p class="auth-tagline">Secure Library Management Console</p>
+            </div>
+            <div id="login-section" class="auth-card">
+                <h2>Welcome Back</h2>
+                <p class="auth-subtitle">Sign in to your account</p>
+                <form id="login-form" class="auth-form" novalidate>
+                    <div class="form-group"><label for="login-username">Username</label><input type="text" id="login-username" placeholder="Enter your username" required><span class="error-msg" id="err-login-username">Username is required</span></div>
+                    <div class="form-group"><label for="login-password">Password</label><input type="password" id="login-password" placeholder="Enter your password" required><span class="error-msg" id="err-login-password">Password is required</span></div>
+                    <button type="submit" class="btn btn-primary btn-full" id="btn-login">Sign In</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a href="#" id="show-register">Create one</a></p>
+            </div>
+            <div id="register-section" class="auth-card hidden">
+                <h2>Create Account</h2>
+                <p class="auth-subtitle">Register a new account</p>
+                <form id="register-form" class="auth-form" novalidate>
+                    <div class="form-group"><label for="reg-username">Username</label><input type="text" id="reg-username" placeholder="Choose a username (min 3 chars)" required><span class="error-msg" id="err-reg-username">Username must be 3-50 characters</span></div>
+                    <div class="form-group"><label for="reg-password">Password</label><input type="password" id="reg-password" placeholder="Choose a password (min 6 chars)" required><span class="error-msg" id="err-reg-password">Password must be at least 6 characters</span></div>
+                    <div class="form-group"><label for="reg-role">Role</label><select id="reg-role" class="custom-select select-full" required><option value="STUDENT">Student</option><option value="LIBRARIAN">Librarian</option><option value="ADMIN">Admin</option></select></div>
+                    <button type="submit" class="btn btn-primary btn-full" id="btn-register">Create Account</button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="#" id="show-login">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ MAIN APP ═══ -->
+    <div id="main-app" class="app-container hidden">
+        <header class="app-header">
+            <div class="brand-section">
+                <div class="logo-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/><path d="M6 14h10"/></svg></div>
+                <div class="brand-text"><h1>Bibliotech</h1><span class="brand-subtitle">Library Console</span></div>
+            </div>
+            <div class="stats-container">
+                <div class="stat-card"><div class="stat-icon books-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/></svg></div><div class="stat-info"><span class="stat-label">Total Books</span><h3 id="stat-total-books">0</h3></div></div>
+                <div class="stat-card"><div class="stat-icon value-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="stat-info"><span class="stat-label">Available</span><h3 id="stat-available">0</h3></div></div>
+                <div class="stat-card"><div class="stat-icon unique-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 14.14 14.14"/></svg></div><div class="stat-info"><span class="stat-label">Categories</span><h3 id="stat-categories">0</h3></div></div>
+            </div>
+            <div class="header-right">
+                <div id="user-badge" class="user-badge"><div class="user-avatar" id="user-avatar">A</div><div class="user-info"><span class="user-name" id="user-name">Admin</span><span class="user-role-badge" id="user-role-badge">ADMIN</span></div></div>
+                <button id="btn-logout" class="btn btn-secondary btn-sm" title="Logout"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>Logout</button>
+            </div>
+        </header>
+
+        <nav class="tab-nav" id="tab-nav">
+            <button class="tab-btn active" data-tab="books"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/></svg>Books</button>
+            <button class="tab-btn" data-tab="categories" id="tab-categories"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="m4.93 4.93 14.14 14.14"/><circle cx="12" cy="12" r="10"/></svg>Categories</button>
+            <button class="tab-btn" data-tab="authors" id="tab-authors"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Authors</button>
+            <button class="tab-btn" data-tab="borrow" id="tab-borrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Borrow</button>
+            <button class="tab-btn" data-tab="users" id="tab-users"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users</button>
+        </nav>
+
+        <!-- ═══ BOOKS TAB ═══ -->
+        <main id="tab-content-books" class="app-main tab-content active">
+            <div class="controls-bar">
+                <div class="search-box"><svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="text" id="search-input" placeholder="Search by title, author, ISBN, category..."></div>
+                <div class="filter-group"><label for="sort-select">Sort By:</label><select id="sort-select" class="form-input">
+                        <option value="title,asc">Title (A-Z)</option>
+                        <option value="price,asc">Price (Low to High)</option>
+                        <option value="price,desc">Price (High to Low)</option>
+                        <option value="publicationYear,desc">Year (Newest)</option>
+                        <option value="category.name,asc">Category (A-Z)</option>
+                    </select></div>
+                <div class="header-actions" id="admin-book-actions">
+                    <button id="btn-open-add-modal" class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add Book</button>
+                    <button id="btn-delete-all" class="btn btn-danger-outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete All</button>
+                </div>
+            </div>
+            <div id="books-grid" class="books-grid"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+            <div id="pagination-controls" class="pagination-controls" style="display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 20px; padding-bottom: 20px;">
+                <button id="btn-prev-page" class="btn btn-secondary btn-sm" disabled>Previous</button>
+                <span id="page-info" style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">Page 1 of 1</span>
+                <button id="btn-next-page" class="btn btn-secondary btn-sm" disabled>Next</button>
+            </div>
+            <div id="empty-state" class="empty-state hidden"><div class="empty-illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/><path d="M6 14h10"/></svg></div><h3>No Books Found</h3><p>Try refining your search or add a new book to the library.</p></div>
+        </main>
+
+        <!-- ═══ CATEGORIES TAB ═══ -->
+        <section id="tab-content-categories" class="app-main tab-content">
+            <div class="section-grid">
+                <div class="panel-card"><h3 class="panel-title">Add New Category</h3><form id="add-category-form" class="panel-form"><div class="form-group"><label for="new-category-name">Category Name</label><input type="text" id="new-category-name" placeholder="e.g. Science Fiction" required></div><button type="submit" class="btn btn-primary btn-full">Add Category</button></form></div>
+                <div class="panel-card panel-card-wide"><div class="panel-header"><h3 class="panel-title">All Categories</h3><button id="btn-refresh-categories" class="btn btn-secondary btn-sm">Refresh</button></div><div class="table-container"><table class="data-table"><thead><tr><th>ID</th><th>Category Name</th><th>Actions</th></tr></thead><tbody id="categories-table-body"><tr><td colspan="3" class="table-empty">Loading...</td></tr></tbody></table></div></div>
+            </div>
+        </section>
+
+        <!-- ═══ AUTHORS TAB ═══ -->
+        <section id="tab-content-authors" class="app-main tab-content">
+            <div class="section-grid">
+                <div class="panel-card"><h3 class="panel-title">Add New Author</h3><form id="add-author-form" class="panel-form"><div class="form-group"><label for="new-author-name">Name *</label><input type="text" id="new-author-name" placeholder="e.g. J.K. Rowling" required></div><div class="form-group"><label for="new-author-email">Email</label><input type="email" id="new-author-email" placeholder="author@example.com"></div><div class="form-group"><label for="new-author-country">Country</label><input type="text" id="new-author-country" placeholder="e.g. UK"></div><div class="form-group"><label for="new-author-bio">Biography</label><textarea id="new-author-bio" placeholder="Brief biography..." rows="3"></textarea></div><button type="submit" class="btn btn-primary btn-full">Add Author</button></form></div>
+                <div class="panel-card panel-card-wide"><div class="panel-header"><h3 class="panel-title">All Authors</h3><button id="btn-refresh-authors" class="btn btn-secondary btn-sm">Refresh</button></div><div class="table-container"><table class="data-table"><thead><tr><th>ID</th><th>Name</th><th>Country</th><th>Actions</th></tr></thead><tbody id="authors-table-body"><tr><td colspan="4" class="table-empty">Loading...</td></tr></tbody></table></div></div>
+            </div>
+        </section>
+
+        <!-- ═══ BORROW TAB ═══ -->
+        <section id="tab-content-borrow" class="app-main tab-content">
+            <div id="librarian-borrow-section">
+                <div class="section-grid">
+                    <div class="panel-card"><h3 class="panel-title">Issue a Book</h3><form id="issue-form" class="panel-form"><div class="form-group"><label for="issue-book-id">Book ID</label><input type="number" id="issue-book-id" placeholder="Enter Book ID" min="1" required></div><div class="form-group"><label for="issue-student-id">User ID</label><input type="number" id="issue-student-id" placeholder="Enter User ID" min="1" required></div><button type="submit" class="btn btn-primary btn-full">Issue Book</button></form></div>
+                    <div class="panel-card"><h3 class="panel-title">Return a Book</h3><form id="return-form" class="panel-form"><div class="form-group"><label for="return-record-id">Borrow Record ID</label><input type="number" id="return-record-id" placeholder="Enter Record ID" min="1" required></div><button type="submit" class="btn btn-primary btn-full">Return Book</button></form></div>
+                </div>
+            </div>
+            <div id="student-borrow-section">
+                <div class="panel-card"><div class="panel-header"><h3 class="panel-title">My Borrow History</h3><button id="btn-refresh-history" class="btn btn-secondary btn-sm">Refresh</button></div><div class="table-container"><table class="data-table"><thead><tr><th>ID</th><th>Book</th><th>Issued</th><th>Due Date</th><th>Returned</th><th>Fine</th><th>Status</th></tr></thead><tbody id="borrow-history-body"><tr><td colspan="7" class="table-empty">Loading...</td></tr></tbody></table></div></div>
+            </div>
+        </section>
+
+        <!-- ═══ USERS TAB ═══ -->
+        <section id="tab-content-users" class="app-main tab-content">
+            <div class="section-grid">
+                <div class="panel-card"><h3 class="panel-title">Add New User</h3><form id="add-user-form" class="panel-form"><div class="form-group"><label for="new-user-username">Username</label><input type="text" id="new-user-username" placeholder="Username (min 3 chars)" required></div><div class="form-group"><label for="new-user-password">Password</label><input type="password" id="new-user-password" placeholder="Password (min 6 chars)" required></div><div class="form-group"><label for="new-user-role">Role</label><select id="new-user-role" class="custom-select select-full"><option value="STUDENT">Student</option><option value="LIBRARIAN">Librarian</option><option value="ADMIN">Admin</option></select></div><button type="submit" class="btn btn-primary btn-full">Add User</button></form></div>
+                <div class="panel-card panel-card-wide"><div class="panel-header"><h3 class="panel-title">All Users</h3><button id="btn-refresh-users" class="btn btn-secondary btn-sm">Refresh</button></div><div class="table-container"><table class="data-table"><thead><tr><th>ID</th><th>Username</th><th>Role</th></tr></thead><tbody id="users-table-body"><tr><td colspan="3" class="table-empty">Loading...</td></tr></tbody></table></div></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ═══ Add/Edit Book Modal ═══ -->
+    <div id="book-modal" class="modal-overlay hidden">
+        <div class="modal-card modal-card-lg">
+            <div class="modal-header">
+                <h2 id="modal-title">Add a Book</h2>
+                <button id="btn-close-modal" class="btn-close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </div>
+            <form id="book-form" class="modal-form" novalidate>
+                <input type="hidden" id="book-id">
+                <div class="form-row">
+                    <div class="form-group"><label for="input-title">Title *</label><input type="text" id="input-title" required placeholder="e.g. Clean Code"><span class="error-msg" id="err-title">Title cannot be blank</span></div>
+                    <div class="form-group"><label for="input-isbn">ISBN</label><input type="text" id="input-isbn" placeholder="e.g. 978-0132350884"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="input-author">Author *</label><select id="input-author" class="custom-select select-full" required><option value="">Loading Authors...</option></select><span class="error-msg" id="err-author">Author is required</span></div>
+                    <div class="form-group"><label for="input-category">Category</label><select id="input-category" class="custom-select select-full"><option value="">Loading Categories...</option></select></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="input-publisher">Publisher</label><input type="text" id="input-publisher" placeholder="e.g. Prentice Hall"></div>
+                    <div class="form-group"><label for="input-language">Language</label><input type="text" id="input-language" placeholder="e.g. English" value="English"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Edition</label><input type="text" id="input-edition" class="form-input" placeholder="e.g. 2nd Edition"></div>
+                    <div class="form-group"><label>Year</label><input type="number" id="input-year" class="form-input" placeholder="e.g. 2023"></div>
+                    <div class="form-group"><label>Price (₹)</label><input type="number" id="input-price" class="form-input" step="0.01" min="0" placeholder="e.g. 500"></div>
+                </div>
+                <div class="form-row form-row-4">
+                    <div class="form-group"><label for="input-total">Total Copies</label><input type="number" id="input-total" placeholder="1" min="1" value="1"></div>
+                    <div class="form-group"><label for="input-available">Available</label><input type="number" id="input-available" placeholder="1" min="0" value="1"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="input-shelf">Shelf Location</label><input type="text" id="input-shelf" placeholder="e.g. A-12-3"></div>
+                    <div class="form-group"><label for="input-status">Status</label><select id="input-status" class="custom-select select-full"><option value="AVAILABLE">Available</option><option value="CHECKED_OUT">Checked Out</option><option value="RESERVED">Reserved</option><option value="LOST">Lost</option><option value="DAMAGED">Damaged</option></select></div>
+                </div>
+                <div class="form-group">
+                    <label>Book Cover</label>
+                    <input type="file" id="input-image-file" class="form-input" accept="image/*">
+                    <input type="hidden" id="input-image">
+                    <img id="image-preview" src="" alt="Cover Preview" style="max-width: 100px; max-height: 120px; margin-top: 8px; border-radius: 4px; display: none; object-fit: contain;">
+                </div>
+                <div class="form-group"><label for="input-description">Description</label><textarea id="input-description" rows="3" placeholder="Brief description of the book..."></textarea></div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Delete All Modal -->
+    <div id="confirm-modal" class="modal-overlay hidden">
+        <div class="modal-card confirmation-card">
+            <div class="confirm-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg></div>
+            <h2>Are you absolutely sure?</h2>
+            <p>This will permanently delete all books from the library.</p>
+            <div class="modal-actions"><button type="button" id="btn-confirm-cancel" class="btn btn-secondary">Cancel</button><button type="button" id="btn-confirm-delete" class="btn btn-danger">Yes, Delete All</button></div>
+        </div>
+    </div>
+
+    <!-- Book Detail Modal -->
+    <div id="detail-modal" class="modal-overlay hidden">
+        <div class="modal-card modal-card-lg">
+            <div class="modal-header"><h2 id="detail-title">Book Details</h2><button id="btn-close-detail" class="btn-close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+            <div id="detail-body" class="modal-detail-body"></div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="app.js"></script>
+</body>
+</html>
